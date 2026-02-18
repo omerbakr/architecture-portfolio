@@ -1,11 +1,13 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import Navbar from "./Navbar";
+import { useMediaQuery } from "react-responsive";
 import { Instagram, Linkedin } from "lucide-react";
+import Navbar from "./Navbar";
 import { HERO_TEXT } from "../../constants";
 
 const Hero = () => {
+  const isMobile = useMediaQuery({ maxWidth: 768 });
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -53,7 +55,6 @@ const Hero = () => {
           ".socials a",
           {
             opacity: 0,
-            y: 20,
             duration: 0.8,
             stagger: 0.2,
             ease: "power1.inOut",
@@ -70,7 +71,7 @@ const Hero = () => {
       className="text-primary relative flex min-h-dvh w-screen flex-col justify-between overflow-hidden bg-black p-8"
     >
       <img
-        src="/images/bg.avif"
+        src={isMobile ? "/images/bg-mobile.avif" : "/images/bg.avif"}
         alt="Background"
         className="bg pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
         aria-hidden="true"
@@ -79,22 +80,13 @@ const Hero = () => {
 
       <Navbar />
 
-      <div className="z-10 flex flex-col justify-end gap-8 pb-8 lg:flex-row">
-        <svg viewBox="0 0 1000 308" className="pointer-events-none">
-          <text
-            y="300"
-            className="animated-text font-cormorant-garamond text-[280px] leading-0 opacity-100 lg:text-[300px]"
-            stroke="var(--color-primary)"
-            strokeWidth="1"
-          >
-            GZD
-          </text>
-        </svg>
+      <div className="z-10 flex flex-col gap-8 pb-8 lg:flex-row lg:gap-8">
+        <div className="flex max-w-sm flex-col justify-end gap-4 max-lg:self-end max-lg:text-right lg:pl-4">
+          <p className="subtext text-sm max-sm:pl-12 lg:text-[16px]">
+            {HERO_TEXT}
+          </p>
 
-        <div className="flex max-w-sm flex-col justify-end gap-4 pr-8 max-sm:pr-12">
-          <p className="subtext text-sm xl:text-[16px]">{HERO_TEXT}</p>
-
-          <div className="socials flex gap-2">
+          <div className="socials flex gap-2 max-lg:self-end">
             <a
               target="_blank"
               rel="noopener noreferrer"
@@ -103,16 +95,29 @@ const Hero = () => {
             >
               <Instagram size={24} />
             </a>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.linkedin.com/company/gzd-architecture/"
-              aria-label="LinkedIn"
-            >
+            <a>
               <Linkedin size={24} />
             </a>
           </div>
         </div>
+
+        <svg
+          viewBox="0 0 1000 220"
+          className="pointer-events-none h-auto w-full"
+          preserveAspectRatio="xMaxYMax slice"
+        >
+          <text
+            textAnchor="end"
+            x="1000"
+            y="215"
+            className="animated-text font-cormorant-garamond text-[260px] leading-none opacity-100"
+            stroke="var(--color-primary)"
+            strokeWidth="1"
+            dominant-baseline="alphabetic"
+          >
+            GZD
+          </text>
+        </svg>
       </div>
     </div>
   );
