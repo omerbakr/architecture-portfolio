@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-VariableFont_wght.ttf") format("truetype");
+}
+
+@theme {
+  --color-primary: #fbf2de;
+  --font-cormorant-garamond: "Cormorant Garamond", serif;
+}
+
+html,
+body {
+  width: 100%;
+  background-color: var(--color-primary);
+  overflow-x: hidden;
+}
