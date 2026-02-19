@@ -1,9 +1,9 @@
-import Home from "./components/Home";
+import Hero from "./components/Hero";
 
 const App = () => {
   return (
     <main>
-      <Home />
+      <Hero />
     </main>
   );
 };
