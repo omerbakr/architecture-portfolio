@@ -18,7 +18,7 @@ const Hero = () => {
         ".animated-text",
         {
           strokeDasharray: 800,
-          strokeDashoffset: 1400,
+          strokeDashoffset: 1300,
           fill: "rgba(251, 241, 218, 0)",
         },
         {
