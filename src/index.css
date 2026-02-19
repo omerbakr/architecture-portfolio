@@ -7,6 +7,8 @@
 
 @theme {
   --color-primary: #fbf2de;
+  --color-dark-brown: #0d0a07;
+  --color-gold: #b5956c;
   --font-cormorant-garamond: "Cormorant Garamond", serif;
 }
 
@@ -15,4 +17,14 @@ body {
   width: 100%;
   background-color: var(--color-primary);
   overflow-x: hidden;
+}
+
+@utility flex-center {
+  @apply flex flex-row items-center justify-center;
+}
+
+@layer base {
+  button {
+    @apply cursor-pointer;
+  }
 }

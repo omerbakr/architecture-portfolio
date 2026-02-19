@@ -1,11 +1,129 @@
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ArrowUpRight } from "lucide-react";
+import { NAV_LINKS } from "../../constants";
+
 const Navbar = () => {
+  const container = useRef<HTMLDivElement>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({ paused: true });
+
+      if (isMenuOpen) {
+        gsap.set(container.current, { willChange: "transform" });
+        tl.to(container.current, {
+          x: 0,
+          duration: 1.2,
+          ease: "power3.inOut",
+        })
+          .fromTo(
+            ".text",
+            { yPercent: 100 },
+            {
+              yPercent: 0,
+              duration: 0.8,
+              stagger: 0.2,
+              ease: "power3.out",
+            },
+            "-=0.4",
+          )
+          .fromTo(
+            ".line",
+            { x: "-100%", opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: "expo.out",
+              stagger: 0.2,
+            },
+            "-=0.9",
+          )
+          .fromTo(
+            ".icon",
+            { yPercent: 100 },
+            {
+              yPercent: 0,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: "power1.out",
+            },
+            "-=1.2",
+          );
+
+        tl.play();
+      } else {
+        tl.to(container.current, {
+          x: "100%",
+          duration: 0.8,
+          ease: "power2.inOut",
+        });
+
+        tl.play();
+      }
+    },
+    { dependencies: [isMenuOpen], scope: container },
+  );
+
   return (
-    <div className="flex h-auto w-full justify-end">
-      <div className="flex h-12 w-auto flex-col items-center justify-center gap-2">
-        <div className="bg-primary h-px w-8" />
-        <div className="bg-primary h-px w-8" />
+    <>
+      <div className="flex h-auto w-full justify-end">
+        <button
+          type="button"
+          aria-label="Menüyü aç"
+          onClick={() => setIsMenuOpen(true)}
+          className="flex h-12 w-auto flex-col items-center justify-center gap-2"
+        >
+          <div className="bg-primary h-px w-8" />
+          <div className="bg-primary h-px w-8" />
+        </button>
       </div>
-    </div>
+
+      <aside
+        ref={container}
+        className="bg-primary absolute top-[env(safe-area-inset-top,0px)] right-0 z-50 h-[calc(100dvh-env(safe-area-inset-top,0px))] w-full translate-x-full lg:max-w-1/2"
+        inert={!isMenuOpen ? true : undefined}
+      >
+        <img
+          src="/images/marble.avif"
+          alt=""
+          className="absolute inset-0 z-0 h-full w-full opacity-15 max-sm:opacity-20"
+        />
+        <nav className="text-dark-brown/90 relative z-10 flex h-full flex-col items-center">
+          <ul className="flex h-full w-full flex-col">
+            {NAV_LINKS.map(({ href, name }, index) => (
+              <li key={href} className="flex flex-1 flex-col items-center">
+                <a
+                  href={href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="font-cormorant-garamond flex w-full flex-1 items-center justify-between px-10 text-4xl max-sm:px-6 xl:text-5xl"
+                >
+                  <div className="flex items-start gap-4 overflow-hidden">
+                    <span className="text-sm leading-[1.8]">({index + 1})</span>
+                    <p className="text">{name}</p>
+                  </div>
+
+                  <div className="overflow-hidden">
+                    <ArrowUpRight
+                      size={32}
+                      strokeWidth={1.5}
+                      className="icon"
+                    />
+                  </div>
+                </a>
+
+                {index !== NAV_LINKS.length - 1 && (
+                  <div className="bg-dark-brown/20 line h-px w-[90%]" />
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </>
   );
 };
 
