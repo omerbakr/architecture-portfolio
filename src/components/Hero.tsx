@@ -7,7 +7,7 @@ import Navbar from "./Navbar";
 import { HERO_TEXT } from "../../constants";
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 768 });
+  const isMobile = useMediaQuery({ maxWidth: 1024 });
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -36,10 +36,30 @@ const Hero = () => {
           },
           "-=1.4",
         )
+        .from(
+          [".line-left", ".line-right"],
+          {
+            scaleX: 0,
+            opacity: 0,
+            duration: 1.45,
+            ease: "power3.out",
+            stagger: 0,
+          },
+          "-=1.25",
+        )
+        .from(
+          ".subtitle",
+          {
+            opacity: 0,
+            duration: 1,
+            ease: "power2.inOut",
+          },
+          "<",
+        )
         .to(
           ".bg",
           {
-            opacity: 0.1,
+            opacity: 0.2,
             duration: 0.8,
             ease: "power1.inOut",
           },
@@ -80,7 +100,7 @@ const Hero = () => {
 
       <Navbar />
 
-      <div className="z-10 flex flex-col gap-8 pb-8 lg:flex-row lg:gap-8">
+      <div className="z-10 flex flex-col justify-between pb-8 lg:flex-row lg:gap-8">
         <div className="flex max-w-sm flex-col justify-end gap-4 max-lg:self-end max-lg:text-right lg:pl-4">
           <p className="subtext text-sm max-sm:pl-12 lg:text-[16px]">
             {HERO_TEXT}
@@ -101,23 +121,35 @@ const Hero = () => {
           </div>
         </div>
 
-        <svg
-          viewBox="0 0 1000 220"
-          className="pointer-events-none h-auto w-full"
-          preserveAspectRatio="xMaxYMax slice"
-        >
-          <text
-            textAnchor="end"
-            x="1000"
-            y="215"
-            className="animated-text font-cormorant-garamond text-[260px] leading-none opacity-100"
-            stroke="var(--color-primary)"
-            strokeWidth="1"
-            dominant-baseline="alphabetic"
+        <div className="flex w-full max-w-md flex-col items-center justify-end gap-2 pt-2 max-lg:self-end max-sm:max-w-[180px] xl:max-w-lg 2xl:max-w-xl">
+          <svg
+            viewBox="0 0 575 220"
+            className="pointer-events-none h-auto max-sm:w-64"
+            preserveAspectRatio="xMaxYMax meet"
           >
-            GZD
-          </text>
-        </svg>
+            <text
+              textAnchor="middle"
+              x="300"
+              y="215"
+              className="animated-text font-cormorant-garamond text-[260px] leading-none opacity-100 max-sm:text-[192px]"
+              stroke="var(--color-primary)"
+              strokeWidth="1"
+              dominantBaseline="alphabetic"
+            >
+              GZD
+            </text>
+          </svg>
+
+          <div className="subtitle relative flex w-[90%] items-center gap-4 max-sm:hidden">
+            <div className="line-left bg-primary h-px flex-1 origin-right"></div>
+
+            <p className="font-cormorant-garamond shrink-0 text-center text-lg tracking-wider lg:text-2xl">
+              Mimarlık
+            </p>
+
+            <div className="line-right bg-primary h-px flex-1 origin-left"></div>
+          </div>
+        </div>
       </div>
     </div>
   );
