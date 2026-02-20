@@ -7,7 +7,12 @@ import { NAV_LINKS } from "../../constants";
 const Navbar = () => {
   const container = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
+  const hamMenuIcon = useRef<HTMLButtonElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useGSAP(() => {
+    gsap.from(hamMenuIcon.current, { opacity: 0, delay: 3 });
+  });
 
   useGSAP(
     () => {
@@ -93,22 +98,23 @@ const Navbar = () => {
         aria-hidden="true"
       />
 
-      <div className="flex h-auto w-full justify-end">
+      <div className="fixed top-8 right-8 z-30 mix-blend-difference">
         <button
+          ref={hamMenuIcon}
           type="button"
           aria-label="Menüyü aç"
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(true)}
-          className="flex h-12 w-auto flex-col items-center justify-center gap-2"
+          className="group flex h-12 w-12 flex-col items-end justify-center gap-1.5"
         >
-          <div className="bg-primary h-px w-8" />
-          <div className="bg-primary h-px w-8" />
+          <div className="bg-primary h-[2px] w-6 transition-all duration-300 group-hover:w-8" />
+          <div className="bg-primary h-[2px] w-8" />
         </button>
       </div>
 
       <aside
         ref={container}
-        className="bg-primary absolute top-[env(safe-area-inset-top,0px)] left-0 z-50 h-[calc(100dvh-env(safe-area-inset-top,0px))] w-full -translate-x-full will-change-transform lg:max-w-1/2"
+        className="bg-primary fixed top-[env(safe-area-inset-top,0px)] left-0 z-50 h-[calc(100dvh-env(safe-area-inset-top,0px))] w-full -translate-x-full will-change-transform lg:max-w-1/2"
         inert={!isMenuOpen ? true : undefined}
       >
         <img

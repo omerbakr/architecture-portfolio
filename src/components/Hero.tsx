@@ -1,18 +1,30 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "react-responsive";
 import { Instagram, Linkedin } from "lucide-react";
+import { useLenis } from "lenis/react";
 import Navbar from "./Navbar";
 import { HERO_TEXT } from "../../constants";
 
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 1024 });
   const container = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+
+  useEffect(() => {
+    lenisRef.current = lenis;
+    lenis?.stop();
+  }, [lenis]);
 
   useGSAP(
     () => {
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({
+        onComplete: () => {
+          lenisRef.current?.start();
+        },
+      });
 
       tl.fromTo(
         ".animated-text",
@@ -88,7 +100,7 @@ const Hero = () => {
   return (
     <div
       ref={container}
-      className="text-primary relative flex min-h-dvh w-screen flex-col justify-between overflow-hidden bg-black p-8"
+      className="text-primary relative flex min-h-svh w-screen flex-col-reverse justify-between overflow-hidden bg-black p-8"
     >
       <img
         src={isMobile ? "/images/bg-mobile.avif" : "/images/bg.avif"}
