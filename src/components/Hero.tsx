@@ -100,7 +100,7 @@ const Hero = () => {
   return (
     <div
       ref={container}
-      className="text-primary relative flex min-h-dvh w-screen flex-col-reverse justify-between overflow-hidden bg-black p-8"
+      className="text-primary relative flex min-h-svh w-screen flex-col-reverse justify-between overflow-hidden bg-black p-8"
     >
       <img
         src={isMobile ? "/images/bg-mobile.avif" : "/images/bg.avif"}
