@@ -7,7 +7,12 @@ import { NAV_LINKS } from "../../constants";
 const Navbar = () => {
   const container = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
+  const hamMenuIcon = useRef<HTMLButtonElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useGSAP(() => {
+    gsap.from(hamMenuIcon.current, { opacity: 0, delay: 3 });
+  });
 
   useGSAP(
     () => {
@@ -95,6 +100,7 @@ const Navbar = () => {
 
       <div className="fixed top-8 right-8 z-30 mix-blend-difference">
         <button
+          ref={hamMenuIcon}
           type="button"
           aria-label="Menüyü aç"
           aria-expanded={isMenuOpen}
