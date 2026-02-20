@@ -102,12 +102,12 @@ const Hero = () => {
       ref={container}
       className="text-primary relative flex min-h-svh w-screen flex-col-reverse justify-between overflow-hidden bg-black p-8"
     >
-      <img
-        src={isMobile ? "/images/bg-mobile.avif" : "/images/bg.avif"}
-        alt="Background"
-        className="bg pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
+      <div
+        style={{
+          backgroundImage: `url(${isMobile ? "/images/bg-mobile.avif" : "/images/bg.avif"})`,
+        }}
+        className="bg pointer-events-none absolute inset-0 h-full w-full bg-cover bg-center opacity-0 sm:bg-fixed"
         aria-hidden="true"
-        fetchPriority="high"
       />
 
       <Navbar />
