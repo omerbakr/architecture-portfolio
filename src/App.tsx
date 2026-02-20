@@ -1,4 +1,5 @@
 import Hero from "./components/Hero";
+import About from "./components/About";
 import SmoothScroll from "./providers/SmoothScroll";
 
 const App = () => {
@@ -6,6 +7,7 @@ const App = () => {
     <main>
       <SmoothScroll />
       <Hero />
+      <About />
     </main>
   );
 };
