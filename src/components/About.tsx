@@ -7,30 +7,33 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const About = () => {
-  const container = useRef<HTMLDivElement>(null);
+  const container = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const splitText = new SplitText(container.current, {
+      if (!textRef.current) return;
+
+      const aboutSplit = new SplitText(textRef.current, {
         type: "lines",
-        mask: "lines",
+        lineThreshold: 0.5,
       });
 
-      gsap.from(splitText.lines, {
-        yPercent: 100,
+      gsap.from(aboutSplit.lines, {
+        yPercent: 110,
         opacity: 0,
         duration: 1.2,
         stagger: 0.1,
-        ease: "power4.out",
+        ease: "power3.out",
         scrollTrigger: {
           trigger: container.current,
-          start: "top 70%",
+          start: "top 60%",
           end: "bottom 20%",
         },
       });
 
       return () => {
-        splitText.revert();
+        aboutSplit.revert();
       };
     },
     { scope: container },
@@ -41,7 +44,10 @@ const About = () => {
       ref={container}
       className="container mx-auto flex min-h-screen flex-col justify-center px-10 py-24"
     >
-      <div className="about-text font-cormorant-garamond text-dark-brown max-w-6xl text-left text-4xl leading-[1.15] font-medium tracking-tight md:text-5xl xl:text-7xl">
+      <div
+        ref={textRef}
+        className="about-text font-cormorant-garamond text-dark-brown max-w-6xl text-left text-3xl leading-[1.3] font-medium tracking-tight md:text-5xl xl:text-6xl"
+      >
         Architecture is the art of{" "}
         <span
           className="relative mx-2 inline-block bg-cover bg-clip-text bg-center pb-1 text-transparent italic transition-all duration-700"
@@ -54,7 +60,7 @@ const About = () => {
           structuring light
         </span>{" "}
         and space.{" "}
-        <span className="mx-4 inline-block -rotate-2 transform align-middle transition-all duration-1000 ease-out hover:rotate-0">
+        <span className="mx-2 inline-block -rotate-2 transform align-middle transition-all duration-1000 ease-out hover:rotate-0 md:mx-4">
           <img
             src="/images/bg.avif"
             className="border-gold/20 hover:shadow-gold/30 h-[0.9em] w-[2.5em] rounded-full border object-cover shadow-md md:w-[4.5em]"

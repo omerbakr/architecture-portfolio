@@ -28,7 +28,4 @@ body {
   button {
     @apply cursor-pointer;
   }
-  section {
-    @apply px-16 py-24;
-  }
 }
