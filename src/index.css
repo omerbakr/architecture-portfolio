@@ -7,7 +7,7 @@
 
 @theme {
   --color-primary: #fbf2de;
-  --color-dark-brown: #0d0a07;
+  --color-dark-brown: #332820;
   --color-gold: #b5956c;
   --font-cormorant-garamond: "Cormorant Garamond", serif;
 }
@@ -27,5 +27,8 @@ body {
 @layer base {
   button {
     @apply cursor-pointer;
+  }
+  section {
+    @apply px-16 py-24;
   }
 }
