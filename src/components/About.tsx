@@ -14,27 +14,29 @@ const About = () => {
     () => {
       if (!textRef.current) return;
 
-      const aboutSplit = new SplitText(textRef.current, {
-        type: "lines",
-        lineThreshold: 0.5,
-      });
+      document.fonts.ready.then(() => {
+        const aboutSplit = new SplitText(textRef.current, {
+          type: "lines",
+          lineThreshold: 0.5,
+        });
 
-      gsap.from(aboutSplit.lines, {
-        yPercent: 110,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top 60%",
-          end: "bottom 20%",
-        },
-      });
+        gsap.from(aboutSplit.lines, {
+          yPercent: 100,
+          opacity: 0,
+          duration: 1.4,
+          stagger: 0.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top 60%",
+            end: "bottom 20%",
+          },
+        });
 
-      return () => {
-        aboutSplit.revert();
-      };
+        return () => {
+          aboutSplit.revert();
+        };
+      });
     },
     { scope: container },
   );
